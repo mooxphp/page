@@ -13,11 +13,16 @@ return new class extends Migration
     {
         Schema::create('pages', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->nullable();
-            $table->timestamp('started_at')->nullable()->index();
-            $table->timestamp('finished_at')->nullable();
-            $table->boolean('failed')->default(false)->index();
-            $table->timestamps();
+            $table->boolean('is_active')->default(true);
+            $table->json('image')->nullable();
+            $table->string('type')->nullable();
+            $table->dateTime('due_at')->nullable();
+            $table->uuid('uuid')->unique();
+            $table->ulid('ulid')->unique();
+            $table->string('status')->nullable();
+            $table->json('data')->nullable();
+            $table->softDeletes();
+
         });
     }
 
@@ -25,8 +30,7 @@ return new class extends Migration
      * Reverse the migrations.
      */
     public function down(): void
-
     {
-        Schema::dropIfExists('page');
+        Schema::dropIfExists('pages');
     }
 };

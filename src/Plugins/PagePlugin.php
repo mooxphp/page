@@ -1,26 +1,27 @@
 <?php
 
-namespace Moox\Page;
+namespace Moox\Page\Plugins;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
-use Filament\Support\Concerns\EvaluatesClosures;
+use Moox\Core\Support\Resources\ChildResourceRegistrar;
 use Moox\Page\Resources\PageResource;
 
 class PagePlugin implements Plugin
 {
-    use EvaluatesClosures;
-
     public function getId(): string
     {
-        return 'page';
+        return 'draft';
     }
 
     public function register(Panel $panel): void
     {
-        $panel->resources([
+        ChildResourceRegistrar::registerFromParentDefinition(
+            $panel,
             PageResource::class,
-        ]);
+            'page',
+            config('page.resources.page', []),
+        );
     }
 
     public function boot(Panel $panel): void
